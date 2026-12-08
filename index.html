@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Drop Your Snap - Quick Photo Sharing</title>
+    <title>Snap & Share 💖</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -12,198 +12,191 @@
             theme: {
                 extend: {
                     colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
+                        cute: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                        },
+                        pastel: {
+                            pink: '#ffd1dc',
+                            lavender: '#e6e6fa',
+                            cream: '#fff8f0',
+                            peach: '#ffdac1',
+                            mint: '#e0f6e5'
+                        }
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(5deg)' },
+                        },
+                        sparkle: {
+                            '0%, 100%': { opacity: '0.4', transform: 'scale(0.8)' },
+                            '50%': { opacity: '1', transform: 'scale(1.2)' },
+                        },
+                        pop: {
+                            '0%': { transform: 'scale(0.95)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
                         }
                     },
                     animation: {
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'float-medium': 'float 4s ease-in-out infinite',
+                        'sparkle-anim': 'sparkle 2s ease-in-out infinite',
+                        'pop-in': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
                     }
                 }
             }
         }
     </script>
-    <!-- FontAwesome for Icons -->
+    <!-- FontAwesome & Google Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Quicksand', sans-serif;
         }
-        .glass {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+        h1, h2, h3, .font-heading {
+            font-family: 'Fredoka', cursive;
         }
-        .dark .glass {
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        .glass-cute {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+        }
+        .dark .glass-cute {
+            background: rgba(30, 27, 46, 0.8);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        .heart-bg {
+            background-image: radial-gradient(#fda4af 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .dark .heart-bg {
+            background-image: radial-gradient(#4c1d95 1px, transparent 1px);
+            background-size: 24px 24px;
         }
     </style>
 </head>
-<body class="h-full bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-brand-500 selection:text-white flex flex-col justify-between">
+<body class="h-full bg-gradient-to-br from-pink-100 via-purple-100 to-rose-100 dark:from-slate-950 dark:via-purple-950 dark:to-pink-950 text-slate-700 dark:text-slate-200 transition-colors duration-500 flex flex-col justify-between relative overflow-x-hidden min-h-screen">
 
-    <!-- Ambient Background Gradients -->
+    <!-- Heart Pattern Overlay -->
+    <div class="absolute inset-0 heart-bg opacity-40 pointer-events-none"></div>
+
+    <!-- Floating Cute Bubbles / Blobs -->
     <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-        <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl dark:bg-indigo-600/20"></div>
-        <div class="absolute top-1/2 -right-40 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl dark:bg-purple-600/20"></div>
-        <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-pink-500/20 rounded-full blur-3xl dark:bg-pink-600/20"></div>
+        <div class="absolute top-10 left-10 w-72 h-72 bg-pink-300/40 rounded-full blur-2xl animate-float-slow dark:bg-pink-600/20"></div>
+        <div class="absolute bottom-20 right-10 w-80 h-80 bg-purple-300/40 rounded-full blur-2xl animate-float-medium dark:bg-purple-600/20" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/3 w-64 h-64 bg-rose-200/40 rounded-full blur-2xl animate-float-slow dark:bg-rose-600/20" style="animation-delay: 2s;"></div>
     </div>
 
     <!-- Header / Navbar -->
-    <header class="w-full max-w-5xl mx-auto px-6 py-6 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-400 flex items-center justify-center text-white shadow-lg shadow-brand-500/30">
-                <i class="fa-solid fa-camera text-lg"></i>
+    <header class="w-full max-w-4xl mx-auto px-6 py-6 flex items-center justify-between relative z-10">
+        <div class="flex items-center gap-3 group cursor-pointer">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-400 to-rose-400 flex items-center justify-center text-white shadow-lg shadow-pink-300/50 dark:shadow-none group-hover:scale-110 transition-transform duration-300">
+                <i class="fa-solid fa-heart text-xl animate-sparkle-anim"></i>
             </div>
-            <span class="font-bold text-xl tracking-tight">SnapVault</span>
+            <div>
+                <span class="font-heading font-bold text-2xl tracking-wide bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 bg-clip-text text-transparent">
+                    Snap & Send ✨
+                </span>
+            </div>
         </div>
 
-        <div class="flex items-center gap-3">
-            <!-- Theme Toggle -->
-            <button id="themeToggle" aria-label="Toggle Theme" class="p-2.5 rounded-xl glass hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all text-slate-600 dark:text-slate-300">
-                <i id="themeIcon" class="fa-solid fa-moon text-lg"></i>
-            </button>
-            
-            <!-- Settings Modal Trigger -->
-            <button id="configBtn" title="Destination Settings" class="p-2.5 rounded-xl glass hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all text-slate-600 dark:text-slate-300">
-                <i class="fa-solid fa-gear text-lg"></i>
-            </button>
-        </div>
+        <!-- Dark/Light Mode Switcher -->
+        <button id="themeToggle" aria-label="Toggle Theme" class="p-3 rounded-2xl glass-cute hover:bg-white/90 dark:hover:bg-slate-800/90 transition-all text-pink-500 dark:text-pink-300 shadow-md active:scale-95">
+            <i id="themeIcon" class="fa-solid fa-moon text-xl"></i>
+        </button>
     </header>
 
-    <!-- Main Content Container -->
-    <main class="w-full max-w-xl mx-auto px-4 py-8 flex-1 flex flex-col justify-center">
+    <!-- Main Content Box -->
+    <main class="w-full max-w-md mx-auto px-4 py-6 flex-1 flex flex-col justify-center relative z-10">
         
-        <!-- Glass Card -->
-        <div class="glass rounded-3xl p-6 sm:p-10 shadow-2xl transition-all duration-300 relative overflow-hidden">
+        <!-- Main Card Container -->
+        <div class="glass-cute rounded-3xl p-6 sm:p-8 shadow-xl shadow-pink-200/40 dark:shadow-none transition-all duration-300 relative">
             
-            <!-- Hero Title & Subtitle -->
-            <div class="text-center mb-8">
-                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-800 dark:from-white dark:via-slate-100 dark:to-slate-400 bg-clip-text text-transparent">
-                    Share Your Moment
+            <!-- Floating Sparkle Icons -->
+            <i class="fa-solid fa-sparkles text-pink-300 absolute -top-3 -right-2 text-2xl animate-sparkle-anim"></i>
+            <i class="fa-solid fa-star text-purple-300 absolute bottom-4 -left-3 text-lg animate-sparkle-anim" style="animation-delay: 1.5s;"></i>
+
+            <!-- Header Text -->
+            <div class="text-center mb-6">
+                <h1 class="text-3xl font-bold tracking-tight mb-2 text-slate-800 dark:text-pink-100 flex items-center justify-center gap-2">
+                    Send Me a Pic! <span class="animate-bounce">📸</span>
                 </h1>
-                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
-                    Snap a photo or pick one from your gallery to send it directly. Quick, private, and hassle-free!
+                <p class="text-slate-600 dark:text-pink-200/70 text-sm font-medium">
+                    Take a photo or pick one from your camera roll 💖
                 </p>
             </div>
 
             <!-- Upload Area & Form -->
-            <form id="uploadForm" class="space-y-6">
+            <form id="uploadForm" class="space-y-5">
 
-                <!-- Hidden Input -->
+                <!-- Native Mobile Camera Input -->
                 <input type="file" id="photoInput" accept="image/*" capture="environment" class="hidden" />
 
-                <!-- Dropzone / Drag Area -->
-                <div id="dropZone" class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 rounded-2xl p-8 text-center transition-all cursor-pointer bg-slate-50/50 dark:bg-slate-900/30 group">
+                <!-- Cute Interactive Dropzone -->
+                <div id="dropZone" class="border-3 border-dashed border-pink-300 dark:border-pink-800/60 hover:border-pink-400 dark:hover:border-pink-500 rounded-3xl p-6 text-center transition-all cursor-pointer bg-pink-50/50 dark:bg-pink-950/20 group hover:shadow-inner">
                     
-                    <!-- Default State View -->
-                    <div id="uploadPrompt" class="flex flex-col items-center justify-center space-y-4 py-4">
-                        <div class="w-16 h-16 rounded-full bg-brand-50 dark:bg-slate-800 flex items-center justify-center text-brand-600 dark:text-brand-400 group-hover:scale-110 group-hover:bg-brand-500 group-hover:text-white transition-all shadow-md">
-                            <i class="fa-solid fa-cloud-arrow-up text-2xl"></i>
+                    <!-- Default Dropzone Prompt -->
+                    <div id="uploadPrompt" class="flex flex-col items-center justify-center space-y-3 py-4">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-pink-200 to-rose-100 dark:from-pink-900/50 dark:to-purple-900/50 flex items-center justify-center text-pink-500 dark:text-pink-300 group-hover:scale-110 transition-transform duration-300 shadow-md">
+                            <i class="fa-solid fa-camera-retro text-3xl"></i>
                         </div>
                         <div>
-                            <p class="text-base font-semibold text-slate-800 dark:text-slate-200">
-                                Click to snap or upload a photo
+                            <p class="text-base font-heading font-semibold text-pink-600 dark:text-pink-300">
+                                Tap here to snap or choose
                             </p>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                                PNG, JPG, WEBP, or HEIC up to 25MB
+                            <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">
+                                High quality photos & selfies welcome ✨
                             </p>
                         </div>
                     </div>
 
-                    <!-- Image Preview View (Hidden by default) -->
-                    <div id="previewContainer" class="hidden relative group/prev">
-                        <img id="imagePreview" src="" alt="Selected Photo Preview" class="max-h-72 w-auto mx-auto rounded-xl object-contain shadow-md border border-slate-200 dark:border-slate-800" />
-                        <button type="button" id="removePhotoBtn" class="absolute top-2 right-2 bg-red-500 text-white w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:bg-red-600 transition-transform active:scale-95" title="Remove image">
-                            <i class="fa-solid fa-xmark"></i>
+                    <!-- Photo Preview View -->
+                    <div id="previewContainer" class="hidden relative group/prev animate-pop-in">
+                        <img id="imagePreview" src="" alt="Photo Preview" class="max-h-64 w-auto mx-auto rounded-2xl object-contain shadow-lg border-2 border-pink-200 dark:border-pink-900" />
+                        <button type="button" id="removePhotoBtn" class="absolute -top-3 -right-3 bg-rose-500 text-white w-9 h-9 rounded-full flex items-center justify-center shadow-lg hover:bg-rose-600 active:scale-90 transition-all" title="Remove image">
+                            <i class="fa-solid fa-xmark text-lg"></i>
                         </button>
                     </div>
 
                 </div>
 
-                <!-- Primary Action Button -->
-                <button type="submit" id="submitBtn" disabled class="w-full py-4 px-6 bg-slate-300 dark:bg-slate-800 text-slate-500 dark:text-slate-600 font-bold rounded-2xl shadow-lg transition-all duration-300 flex items-center justify-center gap-3 cursor-not-allowed">
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn" disabled class="w-full py-4 px-6 bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 font-heading font-bold rounded-2xl shadow-sm transition-all duration-300 flex items-center justify-center gap-2 cursor-not-allowed text-lg">
                     <i class="fa-solid fa-paper-plane"></i>
-                    <span>Send Photo</span>
+                    <span>Send Photo 💕</span>
                 </button>
             </form>
 
-            <!-- Mode Redirect Notice -->
-            <div id="redirectNotice" class="mt-6 pt-6 border-t border-slate-200/60 dark:border-slate-800 text-center">
-                <p class="text-xs text-slate-500 dark:text-slate-400">
-                    Prefer direct sync? 
-                    <a id="directGoogleLink" href="https://photos.google.com" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center gap-1">
-                        Open Shared Google Photos Album <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </a>
-                </p>
-            </div>
-
-            <!-- Status Indicator Overlay / Toast Container -->
-            <div id="statusToast" class="hidden mt-4 p-4 rounded-xl text-center text-sm font-medium transition-all"></div>
+            <!-- Status Message Toast -->
+            <div id="statusToast" class="hidden mt-4 p-4 rounded-2xl text-center text-sm font-semibold transition-all animate-pop-in"></div>
         </div>
     </main>
 
     <!-- Footer -->
-    <footer class="w-full max-w-5xl mx-auto px-6 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-        <p>© <span id="year"></span> SnapVault. Designed for effortless photo sharing.</p>
+    <footer class="w-full max-w-4xl mx-auto px-6 py-4 text-center text-xs text-pink-400 dark:text-pink-300/50 font-medium relative z-10">
+        <p>Made with 💖 for sharing moments instantly</p>
     </footer>
-
-    <!-- Configuration Modal (For Setting Destination links/APIs) -->
-    <div id="configModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="glass dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-                <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
-                    <i class="fa-solid fa-sliders text-brand-500"></i> Destination Settings
-                </h3>
-                <button id="closeConfigBtn" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-            
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-                Configure where your visitors' photos are redirected or uploaded to.
-            </p>
-
-            <div class="space-y-4 text-left text-sm">
-                <div>
-                    <label class="block font-semibold text-xs mb-1 text-slate-700 dark:text-slate-300">
-                        1. Google Photos Album Link
-                    </label>
-                    <input type="url" id="configGoogleLink" placeholder="https://photos.app.goo.gl/..." class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs focus:ring-2 focus:ring-brand-500 outline-none" />
-                    <span class="text-[10px] text-slate-400">If set, users can click to add photos directly to your shared album.</span>
-                </div>
-
-                <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
-                    <label class="block font-semibold text-xs mb-1 text-slate-700 dark:text-slate-300">
-                        2. Cloudinary Unsigned Cloud Name (Optional)
-                    </label>
-                    <input type="text" id="configCloudName" placeholder="e.g. demo-cloud" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs focus:ring-2 focus:ring-brand-500 outline-none mb-2" />
-                    
-                    <label class="block font-semibold text-xs mb-1 text-slate-700 dark:text-slate-300">
-                        Cloudinary Upload Preset
-                    </label>
-                    <input type="text" id="configUploadPreset" placeholder="e.g. unsigned_preset" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs focus:ring-2 focus:ring-brand-500 outline-none" />
-                    <span class="text-[10px] text-slate-400">Enables automatic background uploads to your Cloudinary storage.</span>
-                </div>
-            </div>
-
-            <div class="flex justify-end gap-2 pt-2">
-                <button type="button" id="saveConfigBtn" class="w-full py-2.5 bg-brand-600 text-white font-semibold rounded-xl text-xs hover:bg-brand-700 transition-all">
-                    Save Configuration
-                </button>
-            </div>
-        </div>
-    </div>
 
     <!-- JavaScript Logic -->
     <script>
+        /* ============================================================
+           🌸 YOUR CLOUDINARY CREDENTIALS GO HERE 🌸
+           Replace the text inside the quotes below with your info:
+        ============================================================ */
+        const CLOUD_NAME = "YOUR_CLOUD_NAME";       // e.g. "dxy123456"
+        const UPLOAD_PRESET = "YOUR_UPLOAD_PRESET"; // e.g. "my_cute_preset"
+        /* ============================================================ */
+
         // DOM Elements
         const themeToggle = document.getElementById('themeToggle');
         const themeIcon = document.getElementById('themeIcon');
@@ -216,29 +209,15 @@
         const submitBtn = document.getElementById('submitBtn');
         const uploadForm = document.getElementById('uploadForm');
         const statusToast = document.getElementById('statusToast');
-        const yearSpan = document.getElementById('year');
 
-        // Modal Elements
-        const configBtn = document.getElementById('configBtn');
-        const configModal = document.getElementById('configModal');
-        const closeConfigBtn = document.getElementById('closeConfigBtn');
-        const saveConfigBtn = document.getElementById('saveConfigBtn');
-        const configGoogleLink = document.getElementById('configGoogleLink');
-        const configCloudName = document.getElementById('configCloudName');
-        const configUploadPreset = document.getElementById('configUploadPreset');
-        const directGoogleLink = document.getElementById('directGoogleLink');
-
-        // Set Dynamic Year
-        yearSpan.textContent = new Date().getFullYear();
-
-        // 1. Dark Mode Toggle Logic
+        // Dark / Light Theme Toggle Logic
         function initTheme() {
             if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.documentElement.classList.add('dark');
-                themeIcon.className = 'fa-solid fa-sun text-lg';
+                themeIcon.className = 'fa-solid fa-sun text-xl text-yellow-300';
             } else {
                 document.documentElement.classList.remove('dark');
-                themeIcon.className = 'fa-solid fa-moon text-lg';
+                themeIcon.className = 'fa-solid fa-moon text-xl text-pink-500';
             }
         }
         initTheme();
@@ -247,73 +226,21 @@
             if (document.documentElement.classList.contains('dark')) {
                 document.documentElement.classList.remove('dark');
                 localStorage.theme = 'light';
-                themeIcon.className = 'fa-solid fa-moon text-lg';
+                themeIcon.className = 'fa-solid fa-moon text-xl text-pink-500';
             } else {
                 document.documentElement.classList.add('dark');
                 localStorage.theme = 'dark';
-                themeIcon.className = 'fa-solid fa-sun text-lg';
+                themeIcon.className = 'fa-solid fa-sun text-xl text-yellow-300';
             }
         });
 
-        // 2. Load Configuration Settings
-        function loadSettings() {
-            const googleUrl = localStorage.getItem('googlePhotosUrl') || 'https://photos.google.com';
-            const cloudName = localStorage.getItem('cloudinaryCloudName') || '';
-            const uploadPreset = localStorage.getItem('cloudinaryPreset') || '';
-
-            configGoogleLink.value = googleUrl;
-            configCloudName.value = cloudName;
-            configUploadPreset.value = uploadPreset;
-
-            directGoogleLink.href = googleUrl;
-        }
-        loadSettings();
-
-        // Settings Modal Handlers
-        configBtn.addEventListener('click', () => configModal.classList.remove('hidden'));
-        closeConfigBtn.addEventListener('click', () => configModal.classList.add('hidden'));
-        saveConfigBtn.addEventListener('click', () => {
-            localStorage.setItem('googlePhotosUrl', configGoogleLink.value.trim());
-            localStorage.setItem('cloudinaryCloudName', configCloudName.value.trim());
-            localStorage.setItem('cloudinaryPreset', configUploadPreset.value.trim());
-            
-            loadSettings();
-            configModal.classList.add('hidden');
-            showToast('Settings saved successfully!', 'success');
-        });
-
-        // 3. File Input & Drag-and-Drop Handlers
+        // Dropzone & File Input Actions
         dropZone.addEventListener('click', (e) => {
             if (e.target.closest('#removePhotoBtn')) return;
             photoInput.click();
         });
 
-        ['dragenter', 'dragover'].forEach(eventName => {
-            dropZone.addEventListener(eventName, (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                dropZone.classList.add('border-brand-500', 'bg-brand-50/50');
-            }, false);
-        });
-
-        ['dragleave', 'drop'].forEach(eventName => {
-            dropZone.addEventListener(eventName, (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                dropZone.classList.remove('border-brand-500', 'bg-brand-50/50');
-            }, false);
-        });
-
-        dropZone.addEventListener('drop', (e) => {
-            const dt = e.dataTransfer;
-            const files = dt.files;
-            if (files.length > 0 && files[0].type.startsWith('image/')) {
-                photoInput.files = files;
-                handleFileSelect(files[0]);
-            }
-        });
-
-        photoInput.addEventListener('change', (e) => {
+        photoInput.addEventListener('change', () => {
             if (photoInput.files.length > 0) {
                 handleFileSelect(photoInput.files[0]);
             }
@@ -326,9 +253,9 @@
                 uploadPrompt.classList.add('hidden');
                 previewContainer.classList.remove('hidden');
 
-                // Enable Submit Button
+                // Enable Submit Button with cute active styling
                 submitBtn.disabled = false;
-                submitBtn.className = "w-full py-4 px-6 bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold rounded-2xl shadow-lg shadow-brand-500/25 transition-all duration-300 flex items-center justify-center gap-3 cursor-pointer";
+                submitBtn.className = "w-full py-4 px-6 bg-gradient-to-r from-pink-400 via-rose-400 to-pink-500 hover:from-pink-500 hover:to-rose-500 active:scale-95 text-white font-heading font-bold rounded-2xl shadow-lg shadow-pink-300/50 dark:shadow-none transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer text-lg";
             };
             reader.readAsDataURL(file);
         }
@@ -345,84 +272,69 @@
             uploadPrompt.classList.remove('hidden');
 
             submitBtn.disabled = true;
-            submitBtn.className = "w-full py-4 px-6 bg-slate-300 dark:bg-slate-800 text-slate-500 dark:text-slate-600 font-bold rounded-2xl shadow-lg transition-all duration-300 flex items-center justify-center gap-3 cursor-not-allowed";
+            submitBtn.className = "w-full py-4 px-6 bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 font-heading font-bold rounded-2xl shadow-sm transition-all duration-300 flex items-center justify-center gap-2 cursor-not-allowed text-lg";
         }
 
-        // 4. Form Submission Logic
+        // Direct Cloudinary Upload Submission
         uploadForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
             const file = photoInput.files[0];
             if (!file) return;
 
-            const cloudName = localStorage.getItem('cloudinaryCloudName');
-            const uploadPreset = localStorage.getItem('cloudinaryPreset');
-            const googleUrl = localStorage.getItem('googlePhotosUrl') || 'https://photos.google.com';
+            // Check if credentials are set
+            if (CLOUD_NAME === "YOUR_CLOUD_NAME" || UPLOAD_PRESET === "YOUR_UPLOAD_PRESET") {
+                showToast("⚠️ Please add your Cloudinary Cloud Name and Upload Preset at the bottom of the script tag in your HTML file!", "error");
+                return;
+            }
 
-            // Show Loading State
+            // Set Uploading state
             submitBtn.disabled = true;
-            submitBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Sending Photo...`;
+            submitBtn.innerHTML = `<i class="fa-solid fa-heart fa-spin"></i> <span>Sending...</span>`;
 
-            // Case A: Cloudinary Upload Configured
-            if (cloudName && uploadPreset) {
-                try {
-                    const formData = new FormData();
-                    formData.append('file', file);
-                    formData.append('upload_preset', uploadPreset);
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('upload_preset', UPLOAD_PRESET);
 
-                    const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
-                        method: 'POST',
-                        body: formData
-                    });
+                const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
 
-                    const data = await response.json();
+                const data = await response.json();
 
-                    if (data.secure_url) {
-                        showToast('🎉 Photo sent and uploaded successfully!', 'success');
-                        clearPhotoSelection();
-                    } else {
-                        showToast('Failed to upload photo. Please check your Cloudinary settings.', 'error');
-                    }
-                } catch (err) {
-                    showToast('Network error while uploading image.', 'error');
-                } finally {
-                    resetSubmitButton();
-                }
-            } 
-            // Case B: Direct Shared Album Flow (Seamless Fallback Redirect)
-            else {
-                showToast('Photo prepared! Redirecting to Google Photos shared album...', 'info');
-
-                setTimeout(() => {
-                    // Open Google Photos target link
-                    window.open(googleUrl, '_blank');
+                if (data.secure_url) {
+                    showToast("✨ Photo sent successfully! Thank you! 💖", "success");
                     clearPhotoSelection();
-                    resetSubmitButton();
-                }, 1200);
+                } else {
+                    showToast("Failed to upload: " + (data.error?.message || "Check credentials"), "error");
+                }
+            } catch (err) {
+                showToast("Network error uploading photo. Please try again!", "error");
+            } finally {
+                resetSubmitButton();
             }
         });
 
         function resetSubmitButton() {
             submitBtn.disabled = false;
-            submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>Send Photo</span>`;
+            submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>Send Photo 💕</span>`;
         }
 
-        function showToast(message, type = 'info') {
-            statusToast.classList.remove('hidden', 'bg-emerald-500/10', 'text-emerald-600', 'dark:text-emerald-400', 'bg-red-500/10', 'text-red-600', 'dark:text-red-400', 'bg-brand-500/10', 'text-brand-600', 'dark:text-brand-400');
-            
+        function showToast(message, type = 'success') {
+            statusToast.classList.remove('hidden', 'bg-pink-100', 'text-pink-700', 'bg-rose-100', 'text-rose-700');
             if (type === 'success') {
-                statusToast.classList.add('bg-emerald-500/10', 'text-emerald-600', 'dark:text-emerald-400');
-            } else if (type === 'error') {
-                statusToast.classList.add('bg-red-500/10', 'text-red-600', 'dark:text-red-400');
+                statusToast.className = "mt-4 p-4 rounded-2xl text-center text-sm font-semibold transition-all animate-pop-in bg-pink-100 dark:bg-pink-900/40 text-pink-700 dark:text-pink-200 border border-pink-300 dark:border-pink-800";
             } else {
-                statusToast.classList.add('bg-brand-500/10', 'text-brand-600', 'dark:text-brand-400');
+                statusToast.className = "mt-4 p-4 rounded-2xl text-center text-sm font-semibold transition-all animate-pop-in bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-200 border border-rose-300 dark:border-rose-800";
             }
 
             statusToast.textContent = message;
 
             setTimeout(() => {
                 statusToast.classList.add('hidden');
-            }, 5000);
+            }, 6000);
         }
     </script>
 </body>
