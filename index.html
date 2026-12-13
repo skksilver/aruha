@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>FEWA DINNING Restaurant</title>
-<meta name="claude:search" content="A simple restaurant website for Maple &amp; Fig with an animated hero, a menu shown in a book that opens when tapped, and an online reservation form. Guests pick a date, time and party size, then pay a deposit in a demo checkout and see a confirmation. Black and white minimalist look, mobile friendly, with scroll animations, similar to a typical neighbourhood bistro site.">
+<title>FEWA DINNING — Restaurant</title>
+<meta name="claude:search" content="A simple restaurant website for FEWA DINNING with an animated hero, a menu shown in a book that opens when tapped, and an online reservation form. Guests pick a date, time and party size, then pay a deposit in a demo checkout and see a confirmation. Black and white minimalist look, mobile friendly, with scroll animations, similar to a typical neighbourhood bistro site.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#555;--acc:#000;--acc2:#999;--line:#d9d9d9;--on:#fff;
+:root{--bg:#fffdfa;--card:#fff;--ink:#111;--mute:#4a4a55;--acc:#c8102e;--acc2:#1f3f94;--line:#dcdce6;--on:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#0d0d0d;--ink:#fff;--mute:#aaa;--acc:#fff;--acc2:#666;--line:#333;--on:#000}}
-:root[data-theme="dark"]{--bg:#000;--card:#0d0d0d;--ink:#fff;--mute:#aaa;--acc:#fff;--acc2:#666;--line:#333;--on:#000}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#0d0d0d;--ink:#fff;--mute:#aaa;--acc:#ff4d5e;--acc2:#5b7fd6;--line:#333;--on:#000}}
+:root[data-theme="dark"]{--bg:#000;--card:#0d0d0d;--ink:#fff;--mute:#aaa;--acc:#ff4d5e;--acc2:#5b7fd6;--line:#333;--on:#000}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Georgia,"Times New Roman",serif}
 h1,h2,h3{font-family:"Trebuchet MS",system-ui,sans-serif;line-height:1.2;margin:0 0 .5em}
-nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:var(--bg);border-bottom:1px solid var(--line);font-family:system-ui,sans-serif}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:var(--bg);border-bottom:4px solid;border-image:linear-gradient(90deg,var(--acc) 50%,var(--acc2) 50%) 1;font-family:system-ui,sans-serif}
 nav b{font-size:1.2rem;color:var(--acc)}
 nav a{color:var(--ink);text-decoration:none;margin-left:20px;font-size:.95rem}
 nav a:hover{color:var(--acc)}
@@ -78,6 +78,22 @@ input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
 .pane.show{display:block}
 .sum{background:var(--bg);border-radius:12px;padding:14px 16px;margin:14px 0;font-size:.95rem}
 .note{font-size:.82rem;color:var(--mute);margin-top:12px}
+.cal{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:6px;font-family:system-ui,sans-serif}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.calhead button{background:none;border:1px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+.calhead button:disabled{opacity:.25;cursor:default}
+.calhead b{letter-spacing:.06em}
+.dow,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.dow span{font-size:.72rem;color:var(--mute);padding:4px 0;letter-spacing:.1em}
+.grid{animation:rise .45s both}
+.day{aspect-ratio:1;min-height:40px;border:0;background:none;color:var(--ink);border-radius:50%;cursor:pointer;font:inherit;font-size:.95rem;transition:transform .15s,background .2s}
+.day:hover:not(:disabled){transform:scale(1.12);background:var(--line)}
+.day:disabled{color:var(--mute);opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.day.sel{background:var(--ink);color:var(--bg)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:6px}
+.slot{padding:12px 6px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem;font-family:system-ui,sans-serif;transition:all .2s}
+.slot:hover{border-color:var(--ink);transform:translateY(-2px)}
+.slot.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .err{color:var(--ink);font-weight:600;font-size:.9rem;min-height:1.2em;margin-top:8px}
 .ok{text-align:center}
 .tick{width:80px;height:80px;margin:0 auto 12px;border-radius:50%;background:var(--acc);display:grid;place-items:center;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
@@ -92,7 +108,7 @@ footer{text-align:center;padding:40px 5vw;color:var(--mute);font-family:system-u
 </style>
 </head>
 <body>
-<nav><b>FEWA DINNING </b><div><a href="#menu">Menu</a><a href="#hours">Hours</a><a href="#reserve">Reserve</a></div></nav>
+<nav><b>FEWA DINNING</b><div><a href="#menu">Menu</a><a href="#hours">Hours</a><a href="#reserve">Reserve</a><a href="https://www.google.com/maps/search/?api=1&query=12+Orchard+Lane" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:700">Directions</a></div></nav>
 
 <header class="hero">
 <div class="blob b1"></div><div class="blob b2"></div>
@@ -100,6 +116,7 @@ footer{text-align:center;padding:40px 5vw;color:var(--mute);font-family:system-u
 <h1>Good food, slowly made.</h1>
 <p>Seasonal cooking, a warm room and friendly service. Book a table online in under a minute.</p>
 <a class="btn" href="#reserve">Reserve a table</a>
+<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=12+Orchard+Lane" target="_blank" rel="noopener" style="margin-top:10px">Get directions</a>
 </div>
 </header>
 
@@ -117,9 +134,8 @@ footer{text-align:center;padding:40px 5vw;color:var(--mute);font-family:system-u
 <section id="hours">
 <h2 class="reveal">Opening hours</h2>
 <div class="hours reveal">
-<div><b>Tue – Fri</b><br>5:00 pm – 10:00 pm</div>
-<div><b>Sat – Sun</b><br>12:00 pm – 10:30 pm</div>
-<div><b>Monday</b><br>Closed</div>
+<div><b>Every day</b><br>Open all day</div>
+<div><b>Smoking</b><br>Allowed inside</div>
 </div>
 </section>
 
@@ -130,12 +146,13 @@ footer{text-align:center;padding:40px 5vw;color:var(--mute);font-family:system-u
 <div class="steps"><i class="on"></i><i></i><i></i></div>
 
 <div class="pane show" id="p1">
-<div class="row">
-<div><label for="date">Date</label><input type="date" id="date"></div>
-<div><label for="time">Time</label><select id="time"></select></div>
-</div>
-<label for="guests">Guests</label>
-<select id="guests"></select>
+<label>Choose a date</label>
+<div class="cal" id="cal"></div>
+<label>Choose a time</label>
+<div class="slots" id="slots"></div>
+<input type="hidden" id="date"><input type="hidden" id="time">
+<label for="guests">Number of guests</label>
+<input id="guests" type="number" min="1" max="50" value="2" inputmode="numeric">
 <label for="name">Full name</label><input id="name" autocomplete="name">
 <div class="row">
 <div><label for="email">Email</label><input id="email" type="email" autocomplete="email"></div>
@@ -167,16 +184,48 @@ footer{text-align:center;padding:40px 5vw;color:var(--mute);font-family:system-u
 </div>
 </section>
 
-<footer>Maple &amp; Fig · 12 Orchard Lane · (555) 010-2030 · hello@mapleandfig.example</footer>
+<footer><p>FEWA DINNING · 12 Orchard Lane · (555) 010-2030 · hello@mapleandfig.example</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=12+Orchard+Lane" target="_blank" rel="noopener">Open in Google Maps</a></footer>
 
 <script>
 const $=id=>document.getElementById(id);
 const DEPOSIT=10;
 const dateEl=$('date'),timeEl=$('time'),gEl=$('guests');
-const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
-dateEl.min=dateEl.value=today.toISOString().slice(0,10);
-['5:00 pm','5:30 pm','6:00 pm','6:30 pm','7:00 pm','7:30 pm','8:00 pm','8:30 pm','9:00 pm'].forEach(t=>timeEl.add(new Option(t,t)));
-for(let i=1;i<=10;i++)gEl.add(new Option(i+(i==1?' guest':' guests'),i));
+timeEl.value='7:00 pm';
+const MON_N=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const SLOTS=['5:00 pm','5:30 pm','6:00 pm','6:30 pm','7:00 pm','7:30 pm','8:00 pm','8:30 pm','9:00 pm'];
+let view=new Date();view.setDate(1);
+function renderCal(){
+ const c=$('cal');c.innerHTML='';
+ const y=view.getFullYear(),m=view.getMonth(),cur=new Date();
+ const head=document.createElement('div');head.className='calhead';
+ const prev=document.createElement('button');prev.type='button';prev.textContent='‹';prev.setAttribute('aria-label','Previous month');
+ prev.disabled=(y==cur.getFullYear()&&m==cur.getMonth());
+ prev.onclick=()=>{view.setMonth(m-1);renderCal()};
+ const next=document.createElement('button');next.type='button';next.textContent='›';next.setAttribute('aria-label','Next month');
+ next.onclick=()=>{view.setMonth(m+1);renderCal()};
+ const title=document.createElement('b');title.textContent=MON_N[m]+' '+y;
+ head.append(prev,title,next);c.appendChild(head);
+ const dow=document.createElement('div');dow.className='dow';
+ ['S','M','T','W','T','F','S'].forEach(d=>{const s=document.createElement('span');s.textContent=d;dow.appendChild(s)});
+ c.appendChild(dow);
+ const grid=document.createElement('div');grid.className='grid';
+ for(let i=0;i<new Date(y,m,1).getDay();i++)grid.appendChild(document.createElement('span'));
+ const today0=new Date();today0.setHours(0,0,0,0);
+ for(let d=1;d<=new Date(y,m+1,0).getDate();d++){
+  const dt=new Date(y,m,d);
+  const iso=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  const b=document.createElement('button');b.type='button';b.className='day'+(dateEl.value==iso?' sel':'');b.textContent=d;
+  b.disabled=dt<today0;
+  b.onclick=()=>{dateEl.value=iso;renderCal()};
+  grid.appendChild(b);
+ }
+ c.appendChild(grid);
+}
+function renderSlots(){
+ const s=$('slots');s.innerHTML='';
+ SLOTS.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='slot'+(timeEl.value==t?' sel':'');b.textContent=t;b.onclick=()=>{timeEl.value=t;renderSlots()};s.appendChild(b)});
+}
+renderCal();renderSlots();
 gEl.value=2;
 let b={};
 function step(n){
@@ -186,11 +235,11 @@ function step(n){
 function nice(d){return new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}
 $('to2').onclick=()=>{
  const n=$('name').value.trim(),e=$('email').value.trim();
- if(!dateEl.value||new Date(dateEl.value+'T12:00').getDay()==1){$('e1').textContent='Please choose a date. We are closed on Mondays.';return}
+ if(!dateEl.value){$('e1').textContent='Please choose a date.';return}
  if(n.length<2){$('e1').textContent='Please enter your name.';return}
  if(!/^\S+@\S+\.\S+$/.test(e)){$('e1').textContent='Please enter a valid email.';return}
  $('e1').textContent='';
- b={date:dateEl.value,time:timeEl.value,guests:gEl.value,name:n,email:e};
+ b={date:dateEl.value,time:timeEl.value,guests:Math.min(50,Math.max(1,parseInt(gEl.value)||1)),name:n,email:e};
  const total=DEPOSIT*b.guests;
  $('sum').innerHTML='<b>'+nice(b.date)+'</b> at '+b.time+'<br>'+b.guests+' guest(s) · '+n+'<br>Deposit ($'+DEPOSIT+' per guest): <b>$'+total+'</b>';
  $('pay').textContent='Pay $'+total;
