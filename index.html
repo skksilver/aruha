@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,15 +32,9 @@ body {
     text-align: center;
 }
 
-.lock {
-    font-size: 55px;
-    margin-bottom: 25px;
-}
+.lock { font-size: 55px; margin-bottom: 25px; }
 
-h1 {
-    font-size: 25px;
-    letter-spacing: 4px;
-}
+h1 { font-size: 25px; letter-spacing: 4px; }
 
 .subtitle {
     margin-top: 15px;
@@ -77,18 +72,9 @@ button {
     font-weight: bold;
     letter-spacing: 2px;
     cursor: pointer;
-    transition: .2s;
 }
 
-button:hover {
-    transform: scale(1.05);
-    background: #ddd;
-}
-
-#error {
-    color: red;
-    margin-top: 15px;
-}
+#error { color: red; margin-top: 15px; }
 
 #reveal {
     display: none;
@@ -102,9 +88,7 @@ button:hover {
     overflow: hidden;
 }
 
-#reveal.show {
-    display: flex;
-}
+#reveal.show { display: flex; }
 
 .finger {
     font-size: clamp(150px, 40vw, 280px);
@@ -114,7 +98,7 @@ button:hover {
 }
 
 .message {
-    z-index: 2;
+    z-index: 3;
     margin-top: 20px;
     animation: fade .5s .5s both;
     padding: 0 15px;
@@ -134,19 +118,15 @@ button:hover {
 }
 
 .again {
-    z-index: 3;
+    z-index: 5;
     background: #222;
     color: white;
     animation: fade .5s 1s both;
 }
 
 @keyframes rise {
-    from {
-        transform: translateY(100vh) scale(.4) rotate(-20deg);
-    }
-    to {
-        transform: translateY(0) scale(1) rotate(0);
-    }
+    from { transform: translateY(100vh) scale(.4) rotate(-20deg); }
+    to { transform: translateY(0) scale(1) rotate(0); }
 }
 
 @keyframes fade {
@@ -154,27 +134,30 @@ button:hover {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* CHAOS */
+/* INFINITE FINGER CHAOS */
 
 .mini-finger {
     position: absolute;
-    font-size: clamp(35px, 9vw, 75px);
+    left: var(--x);
+    top: var(--y);
+    font-size: var(--size);
     pointer-events: none;
-    animation: chaosFly 1.5s ease-out forwards;
     z-index: 1;
+    animation: floatForever var(--speed) ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+    filter: drop-shadow(0 0 12px red);
+    will-change: transform;
 }
 
-@keyframes chaosFly {
+@keyframes floatForever {
     0% {
-        transform: translate(var(--startX), var(--startY))
-                   rotate(0deg) scale(.2);
-        opacity: 0;
+        transform: translate(-50%, -50%) rotate(-25deg) scale(.7);
     }
-    20% { opacity: 1; }
+    50% {
+        transform: translate(-50%, -50%) rotate(25deg) scale(1.2);
+    }
     100% {
-        transform: translate(var(--endX), var(--endY))
-                   rotate(var(--rotation)) scale(1.4);
-        opacity: 0;
+        transform: translate(-50%, -50%) rotate(-25deg) scale(.8);
     }
 }
 
@@ -210,7 +193,7 @@ body.shaking {
 
     <form id="accessForm">
         <input id="code" type="password"
-            placeholder="•••" maxlength="10" required>
+        placeholder="•••" maxlength="10" required>
         <button type="submit">UNLOCK ACCESS →</button>
         <p id="error"></p>
     </form>
@@ -226,7 +209,7 @@ body.shaking {
     </div>
 
     <button class="again" id="again">
-        PRess me for real one 😇
+        Press me for real one 😇
     </button>
 
 </div>
@@ -252,51 +235,42 @@ form.addEventListener("submit", e => {
 
 let clicks = 0;
 
+const messages = [
+    ["YOU THOUGHT YOU COULD ESCAPE? 💀", "THERE IS NO ESCAPE like my love."],
+    ["HAHAHAHA 😭", "lmao!"],
+    ["INFINITE MIDDLE FINGERS 🖕", "WHY ARE YOU STILL CLICKING?"],
+    ["BRO PLEASE STOP 💀", "IT'S GETTING WORSE."],
+    ["YOU HAVE BEEN WARNED ☠️", "MISSION FAILED SUCCESSFULLY."],
+    ["YOUR SCREEN BELONGS TO ME 😭", "THERE IS NO GOING BACK."]
+];
+
 document.getElementById("again").addEventListener("click", () => {
+
     clicks++;
 
-    const headline = document.getElementById("headline");
-    const subtext = document.getElementById("subtext");
-    const button = document.getElementById("again");
+    document.getElementById("headline").textContent =
+        messages[Math.min(clicks - 1, messages.length - 1)][0];
 
-    const messages = [
-        ["YOU THOUGHT YOU COULD ESCAPE? 💀", "THERE IS NO ESCAPE like my love."],
-        ["HAHAHAHA 😭", "lmao!"],
-        ["INFINITE MIDDLE FINGERS 🖕", "WHY ARE YOU STILL CLICKING?"],
-        ["BRO PLEASE STOP 💀", "IT'S GETTING WORSE."],
-        ["YOU HAVE BEEN WARNED ☠️", "MISSION FAILED SUCCESSFULLY."]
-    ];
+    document.getElementById("subtext").textContent =
+        messages[Math.min(clicks - 1, messages.length - 1)][1];
 
-    const message = messages[Math.min(clicks - 1, messages.length - 1)];
-
-    headline.textContent = message[0];
-    subtext.textContent = message[1];
-
-    // More fingers with every click
-    const amount = Math.min(12 + clicks * 12, 100);
+    // More fingers with every click, permanently staying on screen
+    const amount = Math.min(10 + clicks * 10, 60);
 
     for (let i = 0; i < amount; i++) {
+
         const finger = document.createElement("div");
+
         finger.className = "mini-finger";
         finger.textContent = "🖕";
 
-        const startX = Math.random() * window.innerWidth - window.innerWidth / 2;
-        const startY = Math.random() * window.innerHeight - window.innerHeight / 2;
-        const endX = (Math.random() - .5) * window.innerWidth;
-        const endY = (Math.random() - .5) * window.innerHeight;
-
-        finger.style.left = "50%";
-        finger.style.top = "50%";
-
-        finger.style.setProperty("--startX", startX + "px");
-        finger.style.setProperty("--startY", startY + "px");
-        finger.style.setProperty("--endX", endX + "px");
-        finger.style.setProperty("--endY", endY + "px");
-        finger.style.setProperty("--rotation", (Math.random() * 720 - 360) + "deg");
+        finger.style.setProperty("--x", Math.random() * 100 + "%");
+        finger.style.setProperty("--y", Math.random() * 100 + "%");
+        finger.style.setProperty("--size", (35 + Math.random() * 45) + "px");
+        finger.style.setProperty("--speed", (1.5 + Math.random() * 2) + "s");
+        finger.style.setProperty("--delay", (-Math.random() * 3) + "s");
 
         reveal.appendChild(finger);
-
-        setTimeout(() => finger.remove(), 1600);
     }
 
     // Screen shake and flash
@@ -313,9 +287,12 @@ document.getElementById("again").addEventListener("click", () => {
         reveal.classList.remove("chaos");
     }, 450);
 
-    button.textContent = "AGAIN?! 😭";
+    document.getElementById("again").textContent = "AGAIN?! 😭";
+
 });
+
 </script>
 
 </body>
 </html>
+
