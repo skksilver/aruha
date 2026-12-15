@@ -2,193 +2,200 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Restricted Access</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure Access Portal</title>
 
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    height: 100vh;
-    overflow: hidden;
     background: #050505;
     color: white;
     font-family: Arial, sans-serif;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
 }
 
-.container {
+#login {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
     text-align: center;
-    width: 90%;
-    max-width: 420px;
 }
 
 .lock {
-    font-size: 45px;
+    font-size: 55px;
     margin-bottom: 25px;
 }
 
 h1 {
     font-size: 25px;
     letter-spacing: 4px;
-    margin-bottom: 12px;
 }
 
 .subtitle {
-    color: #777;
-    font-size: 13px;
+    margin-top: 15px;
+    color: #888;
+    font-size: 12px;
     letter-spacing: 2px;
-    margin-bottom: 35px;
+}
+
+form {
+    width: 100%;
+    max-width: 350px;
+    margin-top: 35px;
 }
 
 input {
     width: 100%;
-    padding: 18px;
+    padding: 20px;
     background: #111;
-    border: 1px solid #333;
+    border: 1px solid #444;
+    border-radius: 10px;
     color: white;
-    font-size: 24px;
+    font-size: 25px;
     text-align: center;
     letter-spacing: 12px;
-    border-radius: 10px;
     outline: none;
-    transition: .3s;
-}
-
-input:focus {
-    border-color: #fff;
-    box-shadow: 0 0 20px #ffffff22;
 }
 
 button {
-    width: 100%;
-    margin-top: 15px;
-    padding: 17px;
     border: none;
     border-radius: 10px;
+    padding: 17px 25px;
+    margin-top: 15px;
     background: white;
     color: black;
     font-weight: bold;
-    font-size: 14px;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
     cursor: pointer;
-    transition: .3s;
+    transition: .2s;
 }
 
 button:hover {
-    background: #ccc;
-    transform: translateY(-3px);
+    transform: scale(1.05);
+    background: #ddd;
 }
 
 #error {
-    color: #ff3333;
+    color: red;
     margin-top: 15px;
-    font-size: 13px;
-    min-height: 18px;
 }
-
-.shake {
-    animation: shake .35s;
-}
-
-@keyframes shake {
-    0%,100% {transform: translateX(0)}
-    25% {transform: translateX(-9px)}
-    75% {transform: translateX(9px)}
-}
-
-/* REVEAL SCREEN */
 
 #reveal {
+    display: none;
     position: fixed;
     inset: 0;
-    background: radial-gradient(circle, #191919, #000 75%);
-    display: flex;
-    flex-direction: column;
+    background: radial-gradient(circle, #321010, #000 75%);
     align-items: center;
     justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 1s ease;
-    z-index: 10;
+    flex-direction: column;
+    text-align: center;
+    overflow: hidden;
 }
 
 #reveal.show {
-    opacity: 1;
-    visibility: visible;
+    display: flex;
 }
 
 .finger {
-    font-size: clamp(150px, 35vw, 260px);
-    transform: translateY(120vh) scale(.6);
-    filter: drop-shadow(0 0 35px #ff2222);
+    font-size: clamp(150px, 40vw, 280px);
+    filter: drop-shadow(0 0 30px red);
+    animation: rise .8s cubic-bezier(.16,1,.3,1);
+    z-index: 2;
 }
 
-#reveal.show .finger {
-    animation: rise 1.5s cubic-bezier(.16,1,.3,1) forwards;
+.message {
+    z-index: 2;
+    margin-top: 20px;
+    animation: fade .5s .5s both;
+    padding: 0 15px;
+}
+
+.message h2 {
+    color: #ff2929;
+    font-size: clamp(24px, 7vw, 45px);
+    text-shadow: 0 0 20px red;
+}
+
+.message p {
+    margin-top: 15px;
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.again {
+    z-index: 3;
+    background: #222;
+    color: white;
+    animation: fade .5s 1s both;
 }
 
 @keyframes rise {
-    0% {
-        transform: translateY(120vh) scale(.6) rotate(-15deg);
+    from {
+        transform: translateY(100vh) scale(.4) rotate(-20deg);
     }
-    70% {
-        transform: translateY(-15px) scale(1.1) rotate(5deg);
-    }
-    100% {
+    to {
         transform: translateY(0) scale(1) rotate(0);
     }
 }
 
-.message {
-    margin-top: 20px;
-    text-align: center;
-    opacity: 0;
-    transform: translateY(25px);
+@keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-#reveal.show .message {
-    animation: textIn 1s ease 1.4s forwards;
+/* CHAOS */
+
+.mini-finger {
+    position: absolute;
+    font-size: clamp(35px, 9vw, 75px);
+    pointer-events: none;
+    animation: chaosFly 1.5s ease-out forwards;
+    z-index: 1;
 }
 
-@keyframes textIn {
-    to {
-        opacity: 1;
-        transform: translateY(0);
+@keyframes chaosFly {
+    0% {
+        transform: translate(var(--startX), var(--startY))
+                   rotate(0deg) scale(.2);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translate(var(--endX), var(--endY))
+                   rotate(var(--rotation)) scale(1.4);
+        opacity: 0;
     }
 }
 
-.message h2 {
-    font-size: clamp(25px, 6vw, 42px);
-    letter-spacing: 3px;
-    color: #ff3030;
-    text-shadow: 0 0 20px #ff000077;
+body.shaking {
+    animation: shake .35s;
 }
 
-.message p {
-    color: #888;
-    margin-top: 15px;
-    letter-spacing: 3px;
-    font-size: 12px;
+@keyframes shake {
+    0%,100% { transform: translate(0); }
+    20% { transform: translate(-8px, 5px); }
+    40% { transform: translate(8px, -5px); }
+    60% { transform: translate(-6px, -3px); }
+    80% { transform: translate(6px, 3px); }
 }
 
-.again {
-    margin-top: 35px;
-    width: auto;
-    padding: 14px 25px;
-    background: #222;
-    color: white;
-    opacity: 0;
+#reveal.chaos {
+    animation: flash .4s;
 }
 
-#reveal.show .again {
-    animation: textIn .7s ease 2.3s forwards;
+@keyframes flash {
+    50% { background: #650000; }
 }
 
 </style>
@@ -196,29 +203,17 @@ button:hover {
 
 <body>
 
-<div class="container" id="login">
-
+<div id="login">
     <div class="lock">🔐</div>
-
     <h1>RESTRICTED ACCESS</h1>
-
     <p class="subtitle">ENTER YOUR AUTHORIZATION CODE</p>
 
     <form id="accessForm">
-        <input
-            type="password"
-            id="code"
-            placeholder="•••"
-            maxlength="10"
-            autocomplete="off"
-            required
-        >
-
+        <input id="code" type="password"
+            placeholder="•••" maxlength="10" required>
         <button type="submit">UNLOCK ACCESS →</button>
+        <p id="error"></p>
     </form>
-
-    <p id="error"></p>
-
 </div>
 
 <div id="reveal">
@@ -226,12 +221,12 @@ button:hover {
     <div class="finger">🖕</div>
 
     <div class="message">
-        <h2>ahahahahahaha 💀</h2>
-        <p>gay you cute though </p>
+        <h2 id="headline">ahaha lmao💀</h2>
+        <p id="subtext">you gay but cute</p>
     </div>
 
-    <button class="again" onclick="location.reload()">
-        press me for real one
+    <button class="again" id="again">
+        PRess me for real one 😇
     </button>
 
 </div>
@@ -239,36 +234,88 @@ button:hover {
 <script>
 const form = document.getElementById("accessForm");
 const input = document.getElementById("code");
-const error = document.getElementById("error");
+const login = document.getElementById("login");
+const reveal = document.getElementById("reveal");
 
-form.addEventListener("submit", function(e) {
+form.addEventListener("submit", e => {
     e.preventDefault();
 
-    if (input.value === "111") {
-
-        document.getElementById("login").style.transition = "opacity .5s";
-        document.getElementById("login").style.opacity = "0";
-
-        setTimeout(() => {
-            document.getElementById("login").style.display = "none";
-            document.getElementById("reveal").classList.add("show");
-        }, 500);
-
+    if (input.value.trim() === "111") {
+        login.style.display = "none";
+        reveal.classList.add("show");
     } else {
-
-        error.textContent = "ACCESS DENIED. TRY AGAIN.";
-
-        input.classList.remove("shake");
-        void input.offsetWidth;
-        input.classList.add("shake");
-
+        document.getElementById("error").textContent =
+            "ACCESS DENIED. TRY AGAIN.";
         input.value = "";
     }
+});
+
+let clicks = 0;
+
+document.getElementById("again").addEventListener("click", () => {
+    clicks++;
+
+    const headline = document.getElementById("headline");
+    const subtext = document.getElementById("subtext");
+    const button = document.getElementById("again");
+
+    const messages = [
+        ["YOU THOUGHT YOU COULD ESCAPE? 💀", "THERE IS NO ESCAPE like my love."],
+        ["HAHAHAHA 😭", "lmao!"],
+        ["INFINITE MIDDLE FINGERS 🖕", "WHY ARE YOU STILL CLICKING?"],
+        ["BRO PLEASE STOP 💀", "IT'S GETTING WORSE."],
+        ["YOU HAVE BEEN WARNED ☠️", "MISSION FAILED SUCCESSFULLY."]
+    ];
+
+    const message = messages[Math.min(clicks - 1, messages.length - 1)];
+
+    headline.textContent = message[0];
+    subtext.textContent = message[1];
+
+    // More fingers with every click
+    const amount = Math.min(12 + clicks * 12, 100);
+
+    for (let i = 0; i < amount; i++) {
+        const finger = document.createElement("div");
+        finger.className = "mini-finger";
+        finger.textContent = "🖕";
+
+        const startX = Math.random() * window.innerWidth - window.innerWidth / 2;
+        const startY = Math.random() * window.innerHeight - window.innerHeight / 2;
+        const endX = (Math.random() - .5) * window.innerWidth;
+        const endY = (Math.random() - .5) * window.innerHeight;
+
+        finger.style.left = "50%";
+        finger.style.top = "50%";
+
+        finger.style.setProperty("--startX", startX + "px");
+        finger.style.setProperty("--startY", startY + "px");
+        finger.style.setProperty("--endX", endX + "px");
+        finger.style.setProperty("--endY", endY + "px");
+        finger.style.setProperty("--rotation", (Math.random() * 720 - 360) + "deg");
+
+        reveal.appendChild(finger);
+
+        setTimeout(() => finger.remove(), 1600);
+    }
+
+    // Screen shake and flash
+    document.body.classList.remove("shaking");
+    reveal.classList.remove("chaos");
+
+    void document.body.offsetWidth;
+
+    document.body.classList.add("shaking");
+    reveal.classList.add("chaos");
+
+    setTimeout(() => {
+        document.body.classList.remove("shaking");
+        reveal.classList.remove("chaos");
+    }, 450);
+
+    button.textContent = "AGAIN?! 😭";
 });
 </script>
 
 </body>
 </html>
-
-
-
